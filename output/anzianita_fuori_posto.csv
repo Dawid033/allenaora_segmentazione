@@ -1,0 +1,14 @@
+id_cliente,segmento,cluster,data_iscrizione,mesi_iscrizione,giorni_ultima_sessione,num_sessioni,sessioni_mese,importo_medio,configurazione
+C0005,Costanti,2,2026-02-28,4.01,6.0,27,6.73,35.1,originale
+C0036,Costanti,2,2026-02-07,4.7,3.0,30,6.38,29.55,originale
+C0044,Prova_costume,0,2026-03-10,3.68,11.0,38,10.32,35.1,originale
+C0075,Costanti,2,2026-02-11,4.57,5.0,36,7.88,29.29,originale
+C0112,Costanti,2,2026-02-24,4.14,37.5,34,8.21,32.34,originale
+C0266,Costanti,2,2026-02-25,4.11,9.0,30,7.3,34.1,originale
+C0298,Ripartenze_mancate,1,2025-09-30,8.98,37.5,4,0.45,43.6,originale
+C0364,Costanti,1,2026-02-16,4.41,9.0,26,5.9,37.9,originale
+C0374,Prova_costume,2,2026-04-06,2.79,19.0,20,7.16,35.1,originale
+C0454,Costanti,2,2026-01-12,5.56,5.0,33,5.94,30.22,originale
+C0044,Prova_costume,0,2026-03-10,3.68,11.0,38,10.32,35.1,alternativa
+C0374,Prova_costume,0,2026-04-06,2.79,19.0,20,7.16,35.1,alternativa
+C0379,Prova_costume,0,2026-05-09,1.71,24.0,20,11.7,39.22,alternativa
