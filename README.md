@@ -50,10 +50,22 @@ L'ordine di esecuzione di questi tre comandi è importante, siccome la dashboard
 I CSV di data/ e di output/ sono già presenti nel repository.
 Rieseguire i primi due script permette di verificarne la riproducibilità, dovuta ad un SEED fisso.
 
+# Confronto sull'anzianità di iscrizione (passo facolativo)
+
+Dopo genera_dati.py si può eseguire un quarto comando
+
+...
+python confronto_anzianita.py
+...
+
+Lo script confronta il modello originale con una configurazione alternativa, sempre con k = 4, in cui il numero totale di sessioni (F) è sostituito dal numero medio di sessioni per mese di iscrizione.
+Per entrambe le configurazioni riporta silhouette, ARI, profili dei gruppi e clienti assegnati a un gruppo diverso dal loro segmento.
+Non modifica il modello, la dashboard nè gli altri file di output: salva i risultati in file nuovi, con prefisso anzianità
+
 # File prodotti
 
 | File | Contenuto |
-s
+
 | 'data/clienti.csv' | Dataset dei 500 clienti |
 | 'data/segmenti_veri.csv' | Segmento vero di ogni cliente, usato solo per la validazione |
 | 'output/confronto_k.csv' | Inerzia e silhouette per k da 2 a 8 |
@@ -63,6 +75,21 @@ s
 | 'output/profili_cluster.csv' | Profilo, nome e azione di marketing ipotizzata per ogni cluster |
 | 'output/validazione.csv' | Tabella incrociataa cluster x segmento vero e ARI |
 | 'output/modello.joblib' | Scaler e modello K-Means usati dalla dashboard |
+
+# File prodotti dal confronto sull'anzianità (passo facoltativo)
+
+Questi file sono creati solo da confronto_anzianita.py e non sono usati nella dashboard
+
+| File | Contenuto |
+
+| 'output/anzianita_confronto.csv' | Silhouette, ARI e clienti fuori posto delle due configurazioni |
+| 'output/anzianita_silhouette_per_k.csv' | Silhouette per k da 2 a 9 nelle due configurazioni |
+| 'output/anzianita_profili_originale.csv' | Profili dei gruppi con F = numero totale di sessioni|
+| 'output/anzianita_profili_alternativa.csv | Profili dei gruppi con F = sessioni per mese di iscrizione |
+| 'output/anzianita_validazione_originale.csv' | Tabella incrociata cluster x segmento vero, configurazione originale|
+| 'output/anzianita_validazione_alternativa.csv' | Tabella incrociata cluster x segmento vero, configurazione alternativa |
+| 'output/anzianita_fuori_posto.csv' |Clienti assegnati a un gruppo diverso dal loro segmento, per configurazione |
+
 
 # Parametri modificabili
 
