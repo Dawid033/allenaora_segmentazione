@@ -225,7 +225,7 @@ def main():
 
     CARTELLA_OUTPUT.mkdir(exist_ok=True)
     confronto =confronta_k(X_std)
-    confronto.to_csv(CARTELLA_OUTPUT / "confronto_k.csv", index=False)
+    confronto.round(6).to_csv(CARTELLA_OUTPUT / "confronto_k.csv", index=False)
     print(confronto.round(3))
     salva_grafici(confronto)
     descrivi_candidati(X_std, scaler)
