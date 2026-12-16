@@ -21,7 +21,7 @@ ETICHETTE_ASSI = {
     "M - importo medio per sessione ": "importo_medio",
 }
 
-COLORI_CLUSTER = {0: "tab:green", 1: "tab:purple", 2:"tab:orange", 3: "tab:gray"}
+COLORI_CLUSTER = {0: "tab:green", 1: "tab:purple", 2:"tab:orange", 3: "tab:gray", 4: "tab:blue"}
 
 NOMI_COLONNE_PROFILI = {
     "cluster": "Cluster",

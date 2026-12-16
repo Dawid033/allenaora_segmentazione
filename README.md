@@ -95,6 +95,7 @@ Questi file sono creati solo da `confronto_anzianita.py` e non sono usati dalla 
 | `output/anzianita_fuori_posto.csv` | Clienti assegnati a un gruppo diverso dal loro segmento, per configurazione |
 
 # Parametri modificabili
+Cambiando un parametro, K-Means può numerare i gruppi in modo diverso. In questo caso l'analisi si ferma con un messaggio: vanno aggiornati NOMI_CLUSTER, AZIONI_CLUSTER e le condizioni di controlla_nomi, leggendo i centroidi stampati a schermo.
 
 | Costante | File | Valore assegnato | Significato |
 |---|---|---|---|

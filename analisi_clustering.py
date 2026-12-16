@@ -164,7 +164,7 @@ def controlla_nomi(profili):
     )
     if not corrispondono:
         raise ValueError("I cluster non corrispondono più ai nomi in questo momento: " \
-        "rileggere i profili e aggiornare NOMI_CLUSTER")
+        "rileggere i profili e aggiornare NOMI_CLUSTER, AZIONI_CLUSTER e controlla_nomi")
 
 #Aggiunge ai profili il nome e l'azione di marketing di ogni cluster
 def aggiungi_nomi(profili):
@@ -225,7 +225,6 @@ def main():
 
     CARTELLA_OUTPUT.mkdir(exist_ok=True)
     confronto =confronta_k(X_std)
-    confronto.round(6).to_csv(CARTELLA_OUTPUT / "confronto_k.csv", index=False)
     print(confronto.round(3))
     salva_grafici(confronto)
     descrivi_candidati(X_std, scaler)
@@ -233,10 +232,11 @@ def main():
     clienti, modello = assegna_cluster(clienti, X_std)
     print("Clienti per cluster:")
     print(clienti["cluster"].value_counts().sort_index())
-    clienti.to_csv(CARTELLA_OUTPUT / "clienti_con_cluster.csv", index=False)
 
     profili=calcola_profili(clienti)
     profili=aggiungi_nomi(profili)
+    confronto.round(6).to_csv(CARTELLA_OUTPUT / "confronto_k.csv", index=False)
+    clienti.to_csv(CARTELLA_OUTPUT / "clienti_con_cluster.csv", index=False)
     print(profili.set_index("cluster").T.to_string())
     profili.to_csv(CARTELLA_OUTPUT / "profili_cluster.csv", index=False)
     tabella, ari = valida_cluster(clienti, FILE_SEGMENTI)
